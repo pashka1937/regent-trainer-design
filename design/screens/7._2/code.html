@@ -1,0 +1,231 @@
+<!DOCTYPE html><html lang="ru" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Тренажёр ектений (Тёмная тема) — Тренажёр для регента</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#3E7D4F',
+        'on-success': '#FFFFFF',
+        'success-container': '#E5F2E8',
+        'on-success-container': '#1D4B2A',
+        'warning': '#C98A1B',
+        'on-warning': '#1C1716',
+        'warning-container': '#FAF0DC',
+        'on-warning-container': '#573905',
+        'error': '#B3261E',
+        'on-error': '#FFFFFF',
+        'error-container': '#F9E3E2',
+        'on-error-container': '#690005',
+        'soprano': '#C0576B',
+        'alto': '#D08A3C',
+        'tenor': '#4C7F8C',
+        'bass': '#5A4B8A',
+        'light-primary': '#7A1F2B',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#F7E8EA',
+        'light-on-primary-container': '#5C131D',
+        'light-secondary': '#B8892B',
+        'light-on-secondary': '#1C1716',
+        'light-secondary-container': '#F5ECD8',
+        'light-on-secondary-container': '#4A3408',
+        'light-background': '#FAF6EE',
+        'light-on-background': '#2B2220',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#2B2220',
+        'light-surface-variant': '#F4EFE4',
+        'light-on-surface-variant': '#6F625B',
+        'light-outline': '#E6DCC8',
+        'dark-primary': '#E3A0A8',
+        'dark-on-primary': '#4A0E17',
+        'dark-primary-container': '#5C1A23',
+        'dark-on-primary-container': '#FFDADA',
+        'dark-secondary': '#E0B65A',
+        'dark-on-secondary': '#271900',
+        'dark-secondary-container': '#4A360B',
+        'dark-on-secondary-container': '#FFDEA9',
+        'dark-background': '#1C1716',
+        'dark-on-background': '#F5EFE6',
+        'dark-surface': '#262020',
+        'dark-on-surface': '#F5EFE6',
+        'dark-surface-variant': '#322B2A',
+        'dark-on-surface-variant': '#C2B5AE',
+        'dark-outline': '#3D3431',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'fab': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'xxl': '32px',
+        'touch-target': '48px',
+      },
+      fontFamily: {
+        'display': ['"PT Serif"', 'sans-serif'],
+        'headline': ['"PT Serif"', 'sans-serif'],
+        'title': ['"PT Serif"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-sm': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-md': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=PT+Serif:wght@700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-dark-background text-dark-on-background font-body min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+  <header class="sticky top-0 z-20 bg-dark-background border-b border-dark-outline px-lg py-sm flex items-center justify-between gap-sm">
+    <h1 class="font-headline text-headline-md text-dark-on-background" data-design-text-token="headline-md">Ектении</h1>
+    <button type="button" aria-label="Уведомления" class="w-touch-target h-touch-target rounded-full inline-flex items-center justify-center text-dark-on-surface-variant">
+      <span class="material-symbols-outlined text-2xl" aria-hidden="true">notifications</span>
+    </button>
+  </header>
+
+  <main class="flex-1 px-lg py-md pb-24 space-y-md">
+    <div class="p-xs rounded-full bg-dark-surface-variant grid grid-cols-2 gap-xs" role="tablist" aria-label="Режим тренировки">
+      <button type="button" role="tab" aria-selected="true" class="min-h-touch-target rounded-full bg-dark-primary text-dark-on-primary font-label text-label-md">
+        <span data-design-text-token="label-md">Читаю возглас</span>
+      </button>
+      <button type="button" role="tab" aria-selected="false" class="min-h-touch-target rounded-full text-dark-on-surface-variant font-label text-label-md">
+        <span data-design-text-token="label-md">Пою за хор</span>
+      </button>
+    </div>
+
+    <div class="flex items-center gap-sm overflow-x-auto pb-xs" role="group" aria-label="Выбор чина">
+      <button type="button" aria-pressed="true" class="min-h-touch-target px-lg py-sm rounded-full bg-dark-primary-container text-dark-on-primary-container font-label text-label-sm shrink-0">Великая ектения</button>
+      <button type="button" aria-pressed="false" class="min-h-touch-target px-lg py-sm rounded-full bg-dark-surface border border-dark-outline text-dark-on-surface font-label text-label-sm shrink-0">Сугубая ектения</button>
+      <button type="button" aria-pressed="false" class="min-h-touch-target px-lg py-sm rounded-full bg-dark-surface border border-dark-outline text-dark-on-surface font-label text-label-sm shrink-0">Просительная ектения</button>
+    </div>
+
+    <section class="p-lg rounded-lg bg-dark-surface border border-dark-outline shadow-sm space-y-sm">
+      <div class="p-md rounded-md bg-dark-primary-container/80 border border-dark-primary/40">
+        <span class="text-label-sm text-dark-primary font-label" data-design-text-token="label-sm">Диакон (сейчас)</span>
+        <p class="font-title text-title-lg text-dark-on-surface mt-xs" data-design-text-token="title-lg">Миром Господу помолимся.</p>
+      </div>
+      <div class="px-md py-sm flex items-center justify-between text-label-sm text-dark-on-surface-variant">
+        <span class="inline-flex items-center gap-xs" data-design-text-token="label-sm">
+          <span class="material-symbols-outlined text-base" aria-hidden="true">hourglass_top</span>
+          Пауза перед ответом
+        </span>
+        <span class="tabular-nums" data-design-text-token="label-sm">2,5 сек</span>
+      </div>
+      <div class="p-md rounded-md bg-dark-surface-variant">
+        <span class="text-label-sm text-dark-on-surface-variant font-label" data-design-text-token="label-sm">Хор</span>
+        <p class="text-body-lg text-dark-on-surface mt-xs" data-design-text-token="body-lg">Господи, помилуй.</p>
+      </div>
+    </section>
+
+    <section class="p-md rounded-lg bg-dark-surface border border-dark-outline space-y-md">
+      <div class="grid grid-cols-2 gap-md">
+        <div class="space-y-xs">
+          <div class="flex justify-between text-label-sm">
+            <span class="text-dark-on-surface-variant" data-design-text-token="label-sm">Темп</span>
+            <span class="text-dark-on-surface tabular-nums" data-design-text-token="label-sm">0,9×</span>
+          </div>
+          <div class="h-2 rounded-full bg-dark-surface-variant">
+            <div class="h-2 rounded-full bg-dark-primary w-3/4"></div>
+          </div>
+        </div>
+        <div class="space-y-xs">
+          <div class="flex justify-between text-label-sm">
+            <span class="text-dark-on-surface-variant" data-design-text-token="label-sm">Пауза</span>
+            <span class="text-dark-on-surface tabular-nums" data-design-text-token="label-sm">2,5 с</span>
+          </div>
+          <div class="h-2 rounded-full bg-dark-surface-variant">
+            <div class="h-2 rounded-full bg-dark-secondary w-1/2"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between gap-sm pt-xs border-t border-dark-outline">
+        <button type="button" class="min-h-touch-target px-md rounded-md border border-dark-outline bg-dark-secondary-container text-dark-on-secondary-container font-label text-label-md inline-flex items-center gap-xs">
+          <span class="material-symbols-outlined text-xl" aria-hidden="true">music_note</span>
+          <span data-design-text-token="label-md">Камертон: Ре</span>
+        </button>
+
+        <button type="button" class="min-h-touch-target px-lg rounded-md bg-dark-primary text-dark-on-primary font-label text-label-md inline-flex items-center gap-sm">
+          <span class="material-symbols-outlined text-xl" aria-hidden="true">mic</span>
+          <span data-design-text-token="label-md">Записать</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="p-md rounded-lg bg-success-container text-on-success-container border border-dark-outline space-y-xs">
+      <div class="flex items-center justify-between">
+        <span class="font-label text-label-md" data-design-text-token="label-md">Попадание в тон: 86%</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Удержание строя: ровное</span>
+      </div>
+      <p class="text-body-md" data-design-text-token="body-md">Хорошая опора на гласных. Попробуйте чуть мягче завершать окончание прошения.</p>
+    </section>
+  </main>
+
+  <nav aria-label="Основная навигация" class="fixed bottom-0 left-0 right-0 z-20 bg-dark-surface border-t border-dark-outline px-xs py-xs grid grid-cols-5 items-center">
+    <a href="#" class="min-h-touch-target flex flex-col items-center justify-center gap-xs text-dark-on-surface-variant">
+      <span class="px-md py-xs rounded-full inline-flex items-center justify-center"><span class="material-symbols-outlined text-xl" aria-hidden="true">library_music</span></span>
+      <span class="font-label text-label-sm" data-design-text-token="label-sm">Библиотека</span>
+    </a>
+    <a href="#" aria-current="page" class="min-h-touch-target flex flex-col items-center justify-center gap-xs text-dark-on-primary-container">
+      <span class="px-md py-xs rounded-full bg-dark-primary-container inline-flex items-center justify-center">
+        <span class="material-symbols-outlined text-xl" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">record_voice_over</span>
+      </span>
+      <span class="font-label text-label-sm" data-design-text-token="label-sm">Ектении</span>
+    </a>
+    <a href="#" class="min-h-touch-target flex flex-col items-center justify-center gap-xs text-dark-on-surface-variant">
+      <span class="px-md py-xs rounded-full inline-flex items-center justify-center"><span class="material-symbols-outlined text-xl" aria-hidden="true">school</span></span>
+      <span class="font-label text-label-sm" data-design-text-token="label-sm">Обучение</span>
+    </a>
+    <a href="#" class="min-h-touch-target flex flex-col items-center justify-center gap-xs text-dark-on-surface-variant">
+      <span class="px-md py-xs rounded-full inline-flex items-center justify-center"><span class="material-symbols-outlined text-xl" aria-hidden="true">groups</span></span>
+      <span class="font-label text-label-sm" data-design-text-token="label-sm">Группы</span>
+    </a>
+    <a href="#" class="min-h-touch-target flex flex-col items-center justify-center gap-xs text-dark-on-surface-variant">
+      <span class="px-md py-xs rounded-full inline-flex items-center justify-center"><span class="material-symbols-outlined text-xl" aria-hidden="true">person</span></span>
+      <span class="font-label text-label-sm" data-design-text-token="label-sm">Профиль</span>
+    </a>
+  </nav>
+
+
+
+</body></html>

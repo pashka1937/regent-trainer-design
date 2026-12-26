@@ -1,0 +1,217 @@
+<!DOCTYPE html><html lang="ru"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Запись и сведение — Тренажёр для регента</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#3E7D4F',
+        'on-success': '#FFFFFF',
+        'success-container': '#E5F2E8',
+        'on-success-container': '#1D4B2A',
+        'warning': '#C98A1B',
+        'on-warning': '#1C1716',
+        'warning-container': '#FAF0DC',
+        'on-warning-container': '#573905',
+        'error': '#B3261E',
+        'on-error': '#FFFFFF',
+        'error-container': '#F9E3E2',
+        'on-error-container': '#690005',
+        'soprano': '#C0576B',
+        'alto': '#D08A3C',
+        'tenor': '#4C7F8C',
+        'bass': '#5A4B8A',
+        'light-primary': '#7A1F2B',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#F7E8EA',
+        'light-on-primary-container': '#5C131D',
+        'light-secondary': '#B8892B',
+        'light-on-secondary': '#1C1716',
+        'light-secondary-container': '#F5ECD8',
+        'light-on-secondary-container': '#4A3408',
+        'light-background': '#FAF6EE',
+        'light-on-background': '#2B2220',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#2B2220',
+        'light-surface-variant': '#F4EFE4',
+        'light-on-surface-variant': '#6F625B',
+        'light-outline': '#E6DCC8',
+        'dark-primary': '#E3A0A8',
+        'dark-on-primary': '#4A0E17',
+        'dark-primary-container': '#5C1A23',
+        'dark-on-primary-container': '#FFDADA',
+        'dark-secondary': '#E0B65A',
+        'dark-on-secondary': '#271900',
+        'dark-secondary-container': '#4A360B',
+        'dark-on-secondary-container': '#FFDEA9',
+        'dark-background': '#1C1716',
+        'dark-on-background': '#F5EFE6',
+        'dark-surface': '#262020',
+        'dark-on-surface': '#F5EFE6',
+        'dark-surface-variant': '#322B2A',
+        'dark-on-surface-variant': '#C2B5AE',
+        'dark-outline': '#3D3431',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'fab': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'xxl': '32px',
+        'touch-target': '48px',
+      },
+      fontFamily: {
+        'display': ['"PT Serif"', 'sans-serif'],
+        'headline': ['"PT Serif"', 'sans-serif'],
+        'title': ['"PT Serif"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-sm': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-md': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=PT+Serif:wght@700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-background text-light-on-background font-body min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+  <header class="sticky top-0 z-20 bg-light-background border-b border-light-outline px-sm py-sm flex items-center gap-sm">
+    <button type="button" aria-label="Назад" class="w-touch-target h-touch-target rounded-full inline-flex items-center justify-center text-light-on-background">
+      <span class="material-symbols-outlined text-2xl" aria-hidden="true">arrow_back</span>
+    </button>
+    <div>
+      <h1 class="font-headline text-headline-md text-light-on-background" data-design-text-token="headline-md">Запись и сведение</h1>
+      <p class="text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Херувимская песнь № 7 • Тенор</p>
+    </div>
+  </header>
+
+  <main class="flex-1 px-lg py-lg space-y-lg">
+    <!-- Record state with level meter and timer -->
+    <section class="p-lg rounded-lg bg-light-surface border border-light-outline shadow-sm space-y-md text-center">
+      <div class="flex items-center justify-between">
+        <span class="px-md py-xs rounded-full bg-error-container text-on-error-container font-label text-label-sm inline-flex items-center gap-xs" data-design-text-token="label-sm">
+          <span class="w-2 h-2 rounded-full bg-error" aria-hidden="true"></span>
+          Запись голоса
+        </span>
+        <span class="font-headline text-headline-md text-light-on-surface tabular-nums" data-design-text-token="headline-md">00:34</span>
+      </div>
+
+      <!-- Level meter -->
+      <div class="h-12 px-md rounded-md bg-light-surface-variant flex items-center justify-center gap-1" aria-label="Индикатор уровня микрофона">
+        <span class="w-1.5 h-4 rounded-full bg-success"></span>
+        <span class="w-1.5 h-7 rounded-full bg-success"></span>
+        <span class="w-1.5 h-9 rounded-full bg-success"></span>
+        <span class="w-1.5 h-6 rounded-full bg-success"></span>
+        <span class="w-1.5 h-10 rounded-full bg-light-secondary"></span>
+        <span class="w-1.5 h-8 rounded-full bg-success"></span>
+        <span class="w-1.5 h-5 rounded-full bg-success"></span>
+        <span class="w-1.5 h-7 rounded-full bg-success"></span>
+        <span class="w-1.5 h-4 rounded-full bg-light-on-surface-variant/30"></span>
+        <span class="w-1.5 h-3 rounded-full bg-light-on-surface-variant/30"></span>
+      </div>
+
+      <div class="flex justify-center">
+        <button type="button" aria-label="Остановить запись" class="w-14 h-14 rounded-fab bg-error text-on-error inline-flex items-center justify-center shadow-sm">
+          <span class="material-symbols-outlined text-3xl" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">stop</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Review state: mix sliders & actions -->
+    <section class="p-lg rounded-lg bg-light-surface border border-light-outline shadow-sm space-y-lg">
+      <div class="flex items-center justify-between">
+        <h2 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Прослушивание и баланс</h2>
+        <button type="button" aria-label="Воспроизвести сведение" class="w-touch-target h-touch-target rounded-full bg-light-primary text-light-on-primary inline-flex items-center justify-center">
+          <span class="material-symbols-outlined text-2xl" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">play_arrow</span>
+        </button>
+      </div>
+
+      <div class="space-y-md">
+        <div class="space-y-xs">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Мой голос</span>
+            <span class="text-label-sm text-light-primary tabular-nums" data-design-text-token="label-sm">85%</span>
+          </div>
+          <div class="h-2 rounded-full bg-light-surface-variant relative">
+            <div class="h-2 rounded-full bg-light-primary w-[85%]"></div>
+            <div class="w-4 h-4 rounded-full bg-light-primary border-2 border-light-surface absolute top-1/2 left-[85%] -translate-y-1/2 -translate-x-1/2"></div>
+          </div>
+        </div>
+
+        <div class="space-y-xs">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Хор (остальные партии)</span>
+            <span class="text-label-sm text-light-on-secondary-container tabular-nums" data-design-text-token="label-sm">65%</span>
+          </div>
+          <div class="h-2 rounded-full bg-light-surface-variant relative">
+            <div class="h-2 rounded-full bg-light-secondary w-[65%]"></div>
+            <div class="w-4 h-4 rounded-full bg-light-secondary border-2 border-light-surface absolute top-1/2 left-[65%] -translate-y-1/2 -translate-x-1/2"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="space-y-sm pt-xs">
+        <button type="button" class="w-full min-h-touch-target px-xl py-md rounded-md bg-light-primary text-light-on-primary font-label text-label-md inline-flex items-center justify-center gap-sm">
+          <span class="material-symbols-outlined text-xl" aria-hidden="true">send</span>
+          <span data-design-text-token="label-md">Отправить учителю</span>
+        </button>
+
+        <div class="grid grid-cols-2 gap-sm">
+          <button type="button" class="min-h-touch-target px-md py-md rounded-md bg-light-primary-container text-light-on-primary-container font-label text-label-md inline-flex items-center justify-center gap-xs">
+            <span class="material-symbols-outlined text-lg" aria-hidden="true">groups</span>
+            <span data-design-text-token="label-md">Показать группе</span>
+          </button>
+
+          <button type="button" class="min-h-touch-target px-md py-md rounded-md border border-light-outline bg-light-surface text-error font-label text-label-md inline-flex items-center justify-center gap-xs">
+            <span class="material-symbols-outlined text-lg" aria-hidden="true">delete</span>
+            <span data-design-text-token="label-md">Удалить</span>
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+
+
+</body></html>

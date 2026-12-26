@@ -1,0 +1,275 @@
+<!DOCTYPE html><html lang="ru"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Библиотека — Тренажёр для регента</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#3E7D4F',
+        'on-success': '#FFFFFF',
+        'success-container': '#E5F2E8',
+        'on-success-container': '#1D4B2A',
+        'warning': '#C98A1B',
+        'on-warning': '#1C1716',
+        'warning-container': '#FAF0DC',
+        'on-warning-container': '#573905',
+        'error': '#B3261E',
+        'on-error': '#FFFFFF',
+        'error-container': '#F9E3E2',
+        'on-error-container': '#690005',
+        'soprano': '#C0576B',
+        'alto': '#D08A3C',
+        'tenor': '#4C7F8C',
+        'bass': '#5A4B8A',
+        'light-primary': '#7A1F2B',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#F7E8EA',
+        'light-on-primary-container': '#5C131D',
+        'light-secondary': '#B8892B',
+        'light-on-secondary': '#1C1716',
+        'light-secondary-container': '#F5ECD8',
+        'light-on-secondary-container': '#4A3408',
+        'light-background': '#FAF6EE',
+        'light-on-background': '#2B2220',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#2B2220',
+        'light-surface-variant': '#F4EFE4',
+        'light-on-surface-variant': '#6F625B',
+        'light-outline': '#E6DCC8',
+        'dark-primary': '#E3A0A8',
+        'dark-on-primary': '#4A0E17',
+        'dark-primary-container': '#5C1A23',
+        'dark-on-primary-container': '#FFDADA',
+        'dark-secondary': '#E0B65A',
+        'dark-on-secondary': '#271900',
+        'dark-secondary-container': '#4A360B',
+        'dark-on-secondary-container': '#FFDEA9',
+        'dark-background': '#1C1716',
+        'dark-on-background': '#F5EFE6',
+        'dark-surface': '#262020',
+        'dark-on-surface': '#F5EFE6',
+        'dark-surface-variant': '#322B2A',
+        'dark-on-surface-variant': '#C2B5AE',
+        'dark-outline': '#3D3431',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'fab': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'xxl': '32px',
+        'touch-target': '48px',
+      },
+      fontFamily: {
+        'display': ['"PT Serif"', 'sans-serif'],
+        'headline': ['"PT Serif"', 'sans-serif'],
+        'title': ['"PT Serif"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-sm': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-md': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=PT+Serif:wght@700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-background text-light-on-background dark:bg-dark-background dark:text-dark-on-background font-body min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+  <header class="sticky top-0 z-20 bg-light-background dark:bg-dark-background border-b border-light-outline dark:border-dark-outline px-lg py-sm flex items-center justify-between gap-sm">
+    <h1 class="font-headline text-headline-md text-light-on-background dark:text-dark-on-background" data-design-text-token="headline-md">Библиотека</h1>
+    <div class="flex items-center gap-xs">
+      <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Уведомления" class="relative w-touch-target h-touch-target rounded-full inline-flex items-center justify-center text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-variant dark:hover:bg-dark-surface-variant">
+        <span class="material-symbols-outlined text-2xl" aria-hidden="true">notifications</span>
+        <span class="w-2 h-2 rounded-full bg-light-primary dark:bg-dark-primary absolute top-3 right-3" aria-hidden="true"></span>
+      </button>
+    </div>
+  </header>
+
+  <main class="flex-1 px-lg py-lg pb-24 space-y-lg">
+    <label data-component-id="input-field-search" data-component-type="input-field" data-component-variant="search" class="relative block">
+      <span class="sr-only font-label text-label-md" data-design-text-token="label-md">Поиск песнопений</span>
+      <span class="material-symbols-outlined text-xl text-light-on-surface-variant dark:text-dark-on-surface-variant absolute left-lg top-1/2 -translate-y-1/2" aria-hidden="true">search</span>
+      <input type="search" placeholder="Поиск песнопения или гласа..." class="w-full min-h-touch-target pl-12 pr-lg rounded-full bg-light-surface border border-light-outline text-light-on-surface placeholder:text-light-on-surface-variant dark:bg-dark-surface dark:border-dark-outline dark:text-dark-on-surface dark:placeholder:text-dark-on-surface-variant font-body text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+    </label>
+
+    <div class="flex items-center gap-sm overflow-x-auto pb-xs" role="group" aria-label="Группы песнопений">
+      <button data-component-id="chip-filter-active" data-component-type="chip" data-component-variant="filter" aria-pressed="true" type="button" class="min-h-touch-target px-lg py-sm rounded-full bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary font-label text-label-md shrink-0">
+        <span data-design-text-token="label-md">Все</span>
+      </button>
+      <button data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="min-h-touch-target px-lg py-sm rounded-full bg-light-surface border border-light-outline text-light-on-surface dark:bg-dark-surface dark:border-dark-outline dark:text-dark-on-surface font-label text-label-md shrink-0">
+        <span data-design-text-token="label-md">Литургия</span>
+      </button>
+      <button data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="min-h-touch-target px-lg py-sm rounded-full bg-light-surface border border-light-outline text-light-on-surface dark:bg-dark-surface dark:border-dark-outline dark:text-dark-on-surface font-label text-label-md shrink-0">
+        <span data-design-text-token="label-md">Всенощная</span>
+      </button>
+      <button data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="min-h-touch-target px-lg py-sm rounded-full bg-light-surface border border-light-outline text-light-on-surface dark:bg-dark-surface dark:border-dark-outline dark:text-dark-on-surface font-label text-label-md shrink-0">
+        <span data-design-text-token="label-md">Октоих</span>
+      </button>
+    </div>
+
+    <div class="space-y-md">
+      <a href="#" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="block p-lg rounded-lg bg-light-surface border border-light-outline dark:bg-dark-surface dark:border-dark-outline shadow-sm">
+        <div class="flex items-start justify-between gap-md">
+          <div>
+            <h2 class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-lg">Херувимская песнь № 7</h2>
+            <p class="text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">Литургия • Знаменный распев</p>
+          </div>
+          <span class="px-md py-xs rounded-full border border-light-secondary bg-light-secondary-container text-light-on-secondary-container dark:border-dark-secondary dark:bg-dark-secondary-container dark:text-dark-on-secondary-container font-label text-label-sm shrink-0" data-design-text-token="label-sm">Демо</span>
+        </div>
+        <div class="mt-md flex items-center justify-between">
+          <div class="flex items-center gap-sm" aria-label="Партии: Сопрано, Альт, Тенор, Бас">
+            <span class="w-3 h-3 rounded-full bg-soprano"></span>
+            <span class="w-3 h-3 rounded-full bg-alto"></span>
+            <span class="w-3 h-3 rounded-full bg-tenor"></span>
+            <span class="w-3 h-3 rounded-full bg-bass"></span>
+          </div>
+          <span class="text-label-sm text-success dark:text-success-container inline-flex items-center gap-xs" data-design-text-token="label-sm">
+            <span class="material-symbols-outlined text-base" aria-hidden="true">check_circle</span>
+            Загружено
+          </span>
+        </div>
+      </a>
+
+      <a href="#" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="block p-lg rounded-lg bg-light-surface border border-light-outline dark:bg-dark-surface dark:border-dark-outline shadow-sm">
+        <div class="flex items-start justify-between gap-md">
+          <div>
+            <h2 class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-lg">Милость мира</h2>
+            <p class="text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">Литургия • Киевский распев</p>
+          </div>
+          <span class="w-touch-target h-touch-target rounded-full inline-flex items-center justify-center text-light-on-surface-variant dark:text-dark-on-surface-variant" aria-label="Скачать">
+            <span class="material-symbols-outlined text-xl" aria-hidden="true">download</span>
+          </span>
+        </div>
+        <div class="mt-sm flex items-center justify-between">
+          <div class="flex items-center gap-sm" aria-label="Партии: Сопрано, Альт, Тенор, Бас">
+            <span class="w-3 h-3 rounded-full bg-soprano"></span>
+            <span class="w-3 h-3 rounded-full bg-alto"></span>
+            <span class="w-3 h-3 rounded-full bg-tenor"></span>
+            <span class="w-3 h-3 rounded-full bg-bass"></span>
+          </div>
+          <span class="text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="label-sm">4 мин 18 сек</span>
+        </div>
+      </a>
+
+      <a href="#" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="block p-lg rounded-lg bg-light-surface border border-light-outline dark:bg-dark-surface dark:border-dark-outline shadow-sm">
+        <div class="flex items-start justify-between gap-md">
+          <div>
+            <h2 class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-lg">Богородице Дево, радуйся</h2>
+            <p class="text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">Всенощная • Обиходный напев</p>
+          </div>
+          <span class="px-md py-xs rounded-full border border-light-secondary bg-light-secondary-container text-light-on-secondary-container dark:border-dark-secondary dark:bg-dark-secondary-container dark:text-dark-on-secondary-container font-label text-label-sm shrink-0" data-design-text-token="label-sm">Демо</span>
+        </div>
+        <div class="mt-md flex items-center justify-between">
+          <div class="flex items-center gap-sm" aria-label="Партии: Сопрано, Альт, Тенор, Бас">
+            <span class="w-3 h-3 rounded-full bg-soprano"></span>
+            <span class="w-3 h-3 rounded-full bg-alto"></span>
+            <span class="w-3 h-3 rounded-full bg-tenor"></span>
+            <span class="w-3 h-3 rounded-full bg-bass"></span>
+          </div>
+          <span class="text-label-sm text-success dark:text-success-container inline-flex items-center gap-xs" data-design-text-token="label-sm">
+            <span class="material-symbols-outlined text-base" aria-hidden="true">check_circle</span>
+            Загружено
+          </span>
+        </div>
+      </a>
+
+      <a href="#" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="block p-lg rounded-lg bg-light-surface border border-light-outline dark:bg-dark-surface dark:border-dark-outline shadow-sm">
+        <div class="flex items-start justify-between gap-md">
+          <div>
+            <h2 class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-lg">Свете тихий</h2>
+            <p class="text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">Всенощная • Глас 1</p>
+          </div>
+          <span class="w-touch-target h-touch-target rounded-full inline-flex items-center justify-center text-light-on-surface-variant dark:text-dark-on-surface-variant" aria-label="Скачать">
+            <span class="material-symbols-outlined text-xl" aria-hidden="true">download</span>
+          </span>
+        </div>
+        <div class="mt-sm flex items-center justify-between">
+          <div class="flex items-center gap-sm" aria-label="Партии: Сопрано, Альт, Тенор, Бас">
+            <span class="w-3 h-3 rounded-full bg-soprano"></span>
+            <span class="w-3 h-3 rounded-full bg-alto"></span>
+            <span class="w-3 h-3 rounded-full bg-tenor"></span>
+            <span class="w-3 h-3 rounded-full bg-bass"></span>
+          </div>
+          <span class="text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="label-sm">3 мин 05 сек</span>
+        </div>
+      </a>
+    </div>
+  </main>
+
+  <nav aria-label="Основная навигация" class="fixed bottom-0 left-0 right-0 z-20 bg-light-surface dark:bg-dark-surface border-t border-light-outline dark:border-dark-outline px-xs py-xs grid grid-cols-5 items-center">
+    <a href="#" aria-current="page" class="min-h-touch-target flex flex-col items-center justify-center gap-xs text-light-on-primary-container dark:text-dark-on-primary-container">
+      <span class="px-md py-xs rounded-full bg-light-primary-container dark:bg-dark-primary-container inline-flex items-center justify-center">
+        <span class="material-symbols-outlined text-xl" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">library_music</span>
+      </span>
+      <span class="font-label text-label-sm" data-design-text-token="label-sm">Библиотека</span>
+    </a>
+    <a href="#" class="min-h-touch-target flex flex-col items-center justify-center gap-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
+      <span class="px-md py-xs rounded-full inline-flex items-center justify-center">
+        <span class="material-symbols-outlined text-xl" aria-hidden="true">record_voice_over</span>
+      </span>
+      <span class="font-label text-label-sm" data-design-text-token="label-sm">Ектении</span>
+    </a>
+    <a href="#" class="min-h-touch-target flex flex-col items-center justify-center gap-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
+      <span class="px-md py-xs rounded-full inline-flex items-center justify-center">
+        <span class="material-symbols-outlined text-xl" aria-hidden="true">school</span>
+      </span>
+      <span class="font-label text-label-sm" data-design-text-token="label-sm">Обучение</span>
+    </a>
+    <a href="#" class="min-h-touch-target flex flex-col items-center justify-center gap-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
+      <span class="px-md py-xs rounded-full inline-flex items-center justify-center">
+        <span class="material-symbols-outlined text-xl" aria-hidden="true">groups</span>
+      </span>
+      <span class="font-label text-label-sm" data-design-text-token="label-sm">Группы</span>
+    </a>
+    <a href="#" class="min-h-touch-target flex flex-col items-center justify-center gap-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
+      <span class="px-md py-xs rounded-full inline-flex items-center justify-center">
+        <span class="material-symbols-outlined text-xl" aria-hidden="true">person</span>
+      </span>
+      <span class="font-label text-label-sm" data-design-text-token="label-sm">Профиль</span>
+    </a>
+  </nav>
+
+
+
+</body></html>
